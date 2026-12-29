@@ -53,7 +53,7 @@ export const LoadValuation = ({ market, symbol, company }: Props) => {
         <div className="dash-panel mx-auto flex max-w-2xl flex-col items-center gap-4 py-14 text-center">
             {loading ? (
                 <>
-                    <Loader2 className="h-10 w-10 animate-spin text-blue-700" aria-hidden="true" />
+                    <Loader2 className="h-10 w-10 animate-spin text-blue-500" aria-hidden="true" />
                     <p className="text-xl font-semibold text-gray-100">Loading valuation…</p>
                     <p className="max-w-md text-sm text-gray-400">{message ?? 'Gathering market data and financial statements'}</p>
                 </>
@@ -98,8 +98,8 @@ export const CollectionProgress = ({ market, symbol, phase, message }: Props & {
 
     if (phase === 'done') return null;
     return (
-        <div className="dash-panel mb-6 flex items-center gap-3 border border-blue-700/40">
-            <Loader2 className="h-4 w-4 shrink-0 animate-spin text-blue-700" aria-hidden="true" />
+        <div className="dash-panel mb-6 flex items-center gap-3 border border-blue-500/40">
+            <Loader2 className="h-4 w-4 shrink-0 animate-spin text-blue-500" aria-hidden="true" />
             <p className="text-sm text-gray-400">{current ?? 'Collecting more figures'} — the report updates as they arrive.</p>
         </div>
     );

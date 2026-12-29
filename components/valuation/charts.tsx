@@ -1,7 +1,7 @@
 // Small SVG charts for the Valuation tab, drawn in the GMIT palette
 
 const C = {
-    accent: '#5862FF',
+    accent: '#114C80',
     navy: '#215D8B',
     up: '#0FEDBE',
     down: '#FF495B',

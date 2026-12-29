@@ -7,9 +7,9 @@ const when = (iso: string) =>
 const AdminActivityLog = ({ activity }: { activity: AdminActivityView[] }) => (
     <section className="flex flex-col gap-4">
         <div>
-            <h2 className="watchlist-title">Administrator Activity</h2>
+                <h2 className="watchlist-title">Committee and administrator activity</h2>
             <p className="mt-1 text-sm text-gray-400">
-                Everything done in administrator mode and to administrator accounts, newest first. &ldquo;Signed in directly&rdquo; means
+                Committee term requests and approvals, plus administrator activity, newest first. &ldquo;Signed in directly&rdquo; means
                 someone used the administrator account&apos;s own login instead of entering from a profile page.
             </p>
         </div>

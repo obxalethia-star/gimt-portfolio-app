@@ -8,7 +8,7 @@ const Meter = ({ label, value }: { label: string; value?: number }) => (
     <div className="grid grid-cols-[3.5rem_1fr] items-center gap-2 text-[11px] text-gray-500">
         <span>{label}</span>
         <span className="h-1.5 overflow-hidden rounded-full bg-gray-700">
-            {isNum(value) && <span className="block h-full rounded-full bg-[#5862FF]" style={{ width: `${Math.round(Math.min(1, Math.max(0.05, value)) * 100)}%` }} />}
+            {isNum(value) && <span className="block h-full rounded-full bg-[#114C80]" style={{ width: `${Math.round(Math.min(1, Math.max(0.05, value)) * 100)}%` }} />}
         </span>
     </div>
 );
@@ -29,7 +29,7 @@ const SuggestionCards = ({ title, note, shares, market, currency, medianPe }: {
             <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
                 {shares.map((s) => (
                     <Link key={s.symbol} href={marketHref(market, `/stocks/${encodeURIComponent(s.symbol)}/valuation`)}
-                        className="dash-panel flex flex-col gap-3 border border-transparent transition-colors hover:border-[#5862FF]/50">
+                        className="dash-panel flex flex-col gap-3 border border-transparent transition-colors hover:border-[#114C80]/50">
                         <div className="min-w-0">
                             <p className="truncate font-semibold text-gray-100">{s.name}</p>
                             <p className="text-xs text-gray-500">{s.symbol} · {money(s.marketCap, currency)}</p>

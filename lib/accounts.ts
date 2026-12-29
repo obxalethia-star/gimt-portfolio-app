@@ -4,7 +4,7 @@ import { getAuth } from '@/lib/better-auth/auth';
 import { Watchlist } from '@/database/models/watchlist.model';
 import { AlertModel } from '@/database/models/alert.model';
 import { PortfolioProposal } from '@/database/models/portfolio-proposal.model';
-import { isDepartment, isLeadershipRole } from '@/lib/markets';
+import { isDepartment, isLeadershipRole, isSignUpRole } from '@/lib/markets';
 import { emailSettingsFor } from '@/lib/email-preferences';
 import { isExperienceLevel, readList } from '@/lib/member-profile';
 
@@ -20,6 +20,68 @@ export const toObjectId = (id: string) => (mongoose.Types.ObjectId.isValid(id) ?
 
 const isoDate = (value: unknown) => (value ? new Date(value as string).toISOString() : null);
 
+const parseJsonValue = (value: unknown): unknown => {
+    if (typeof value !== 'string') return value;
+    try {
+        return JSON.parse(value);
+    } catch {
+        return null;
+    }
+};
+
+const parseApprovals = (value: unknown): TermEndApprovalView[] => {
+    const records = parseJsonValue(value);
+    if (!Array.isArray(records)) return [];
+    return records.flatMap((item) => {
+        if (!item || typeof item !== 'object') return [];
+        const approval = item as Record<string, unknown>;
+        if (typeof approval.id !== 'string' || typeof approval.name !== 'string' || !isSignUpRole(approval.teamRole) || typeof approval.approvedAt !== 'string') return [];
+        return [{ id: approval.id, name: approval.name, teamRole: approval.teamRole, approvedAt: approval.approvedAt }];
+    });
+};
+
+export const parseServiceHistory = (value: unknown): MemberServiceHistoryEntry[] => {
+    const records = parseJsonValue(value);
+    if (!Array.isArray(records)) return [];
+    return records.flatMap((item) => {
+        if (!item || typeof item !== 'object') return [];
+        const entry = item as Record<string, unknown>;
+        if (!isSignUpRole(entry.teamRole) || !isDepartment(entry.department) || (entry.endedAt !== null && typeof entry.endedAt !== 'string')) return [];
+        return [{
+            teamRole: entry.teamRole as MemberServiceHistoryEntry['teamRole'],
+            department: entry.department,
+            termYear: typeof entry.termYear === 'number' && Number.isFinite(entry.termYear) ? entry.termYear : null,
+            startedAt: typeof entry.startedAt === 'string' ? entry.startedAt : null,
+            endedAt: typeof entry.endedAt === 'string' ? entry.endedAt : null,
+            approvals: parseApprovals(entry.approvals),
+            ...(entry.recordedAs === 'historical-migration' || entry.recordedAs === 'approved-term-end' ? { recordedAs: entry.recordedAs } : {}),
+        }];
+    });
+};
+
+export const parseTermEndRequest = (value: unknown): TermEndRequestView | null => {
+    const parsed = parseJsonValue(value);
+    if (!parsed || typeof parsed !== 'object') return null;
+    const request = parsed as Record<string, unknown>;
+    if (
+        typeof request.requestId !== 'string'
+        || (request.status !== 'pending' && request.status !== 'completed')
+        || !isSignUpRole(request.teamRole)
+        || !isDepartment(request.department)
+        || typeof request.requestedAt !== 'string'
+    ) return null;
+    return {
+        requestId: request.requestId,
+        status: request.status,
+        teamRole: request.teamRole as TermEndRequestView['teamRole'],
+        department: request.department,
+        termYear: typeof request.termYear === 'number' && Number.isFinite(request.termYear) ? request.termYear : null,
+        requestedAt: request.requestedAt,
+        approvals: parseApprovals(request.approvals),
+        ...(typeof request.completedAt === 'string' ? { completedAt: request.completedAt } : {}),
+    };
+};
+
 export const toMemberView = (u: Record<string, unknown>): MemberView => ({
     id: String(u._id),
     name: String(u.name ?? ''),
@@ -28,6 +90,8 @@ export const toMemberView = (u: Record<string, unknown>): MemberView => ({
     teamRole: (u.teamRole as TeamRole) ?? null,
     linkedinUrl: typeof u.linkedinUrl === 'string' ? u.linkedinUrl : undefined,
     joinedAt: isoDate(u.createdAt),
+    roleStartedAt: isoDate(u.roleStartedAt),
+    serviceHistory: parseServiceHistory(u.serviceHistory),
 });
 
 // Education is stored as JSON text by Better Auth's MongoDB adapter
@@ -56,6 +120,9 @@ export const toProfileView = (u: Record<string, unknown>): MyProfileView => ({
     coverageSector: typeof u.coverageSector === 'string' ? u.coverageSector : undefined,
     learningGoals: typeof u.learningGoals === 'string' ? u.learningGoals : undefined,
     emailSettings: emailSettingsFor(u),
+    roleStartedAt: isoDate(u.roleStartedAt),
+    serviceHistory: parseServiceHistory(u.serviceHistory),
+    termEndRequest: parseTermEndRequest(u.termEndRequest),
 });
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -79,7 +146,14 @@ export const createAccount = async (
 
     const hash = await ctx.password.hash(password);
     const user = await ctx.internalAdapter.createUser(
-        { email: normalizedEmail, name: name.trim(), emailVerified: false, department, teamRole },
+        {
+            email: normalizedEmail,
+            name: name.trim(),
+            emailVerified: false,
+            department,
+            teamRole,
+            ...(isSignUpRole(teamRole) ? { serviceHistory: [], roleStartedAt: new Date().toISOString() } : {}),
+        },
         { method: 'admin' }
     );
     if (!user) throw new Error('Failed to create the account');
@@ -87,7 +161,7 @@ export const createAccount = async (
     return user;
 };
 
-// Whether someone other than `exceptId` already holds a single-seat role (executive, deputy, President, Vice President)
+// Whether someone other than `exceptId` already holds a single-seat role (department or society executive)
 export const seatTaken = async (teamRole: TeamRole, exceptId?: string) => {
     if (!isLeadershipRole(teamRole)) return false;
     const users = await getUserCollection();

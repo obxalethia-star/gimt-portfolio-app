@@ -62,7 +62,7 @@ const checkAccess = async (department: unknown, teamRole: unknown, memberId?: st
     if (!isDepartment(department)) return 'Select a department';
     if (!isSignUpRole(teamRole)) return 'Select a role';
     if (!roleFitsDepartment(teamRole, department)) {
-        return department === 'both' ? 'Only the President and Vice President belong to both portfolios' : 'That role belongs to another department';
+        return department === 'both' ? 'Only society-wide executive roles belong to both portfolios' : 'That role belongs to another department';
     }
     if (await seatTaken(teamRole, memberId)) return `Someone already holds the ${roleLabel(teamRole)} role`;
     return null;
@@ -100,12 +100,22 @@ export async function updateMemberAccess(memberId: string, { department, teamRol
         const member = id && (await users.findOne({ _id: id }));
         if (!member) return fail('Member not found');
         if (isAdminRole(member.teamRole)) return fail('Administrator accounts are managed from an executive’s profile page');
+        if (member.termEndRequest?.status === 'pending') return fail('This member has a pending end-of-term approval request');
 
         const invalid = await checkAccess(department, teamRole, memberId);
         if (invalid) return fail(invalid);
 
         // Written straight to the database: Better Auth blocks members from changing these on their own account
-        await users.updateOne({ _id: id }, { $set: { department, teamRole, updatedAt: new Date() } });
+        const updated = await users.updateOne(
+            {
+                _id: id,
+                teamRole: member.teamRole,
+                department: member.department,
+                'termEndRequest.status': { $ne: 'pending' },
+            },
+            { $set: { department, teamRole, roleStartedAt: new Date().toISOString(), updatedAt: new Date() }, $unset: { termEndRequest: '' } }
+        );
+        if (updated.modifiedCount !== 1) return fail('The member’s role or term-end request changed. Refresh the page and try again');
         await recordAdminActivity({
             action: 'member.update',
             summary: `Changed ${member.name} (${member.email}) from ${roleLabel(member.teamRole)}, ${departmentLabel(member.department)} to ${roleLabel(teamRole)}, ${departmentLabel(department)}`,

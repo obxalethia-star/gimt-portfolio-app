@@ -106,10 +106,10 @@ const StockOverviewPage = async ({ market, symbol: rawSymbol }: { market: Market
 
                     <h3 className="mt-5 text-xl font-bold text-gray-100">More Info</h3>
                     <ul className="mt-2">
-                        <InfoRow label="Market Cap" value={overview.marketCap ? formatMarketCapValue(overview.marketCap, currency) : '—'} dot="bg-blue-700" />
+                        <InfoRow label="Market Cap" value={overview.marketCap ? formatMarketCapValue(overview.marketCap, currency) : '—'} dot="bg-blue-500" />
                         <InfoRow label="P/E Ratio" value={overview.peRatio ? overview.peRatio.toFixed(1) : '—'} dot="bg-orange-500" />
                         <InfoRow label="EPS" value={money(overview.eps)} dot="bg-yellow-400" />
-                        <InfoRow label="Previous Close" value={money(quote?.prevClose)} dot="bg-purple-500" />
+                        <InfoRow label="Previous Close" value={money(quote?.prevClose)} dot="bg-blue-500" />
                         <InfoRow label="Currency" value={currency} dot="bg-teal-400" />
                     </ul>
                 </section>

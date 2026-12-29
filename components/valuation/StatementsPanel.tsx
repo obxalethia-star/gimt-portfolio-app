@@ -85,7 +85,7 @@ const StatementsPanel = ({ annual, toDate, recent, recentLabel, currency }: {
                                         return (
                                             <th key={c.label} className="py-2 pl-4 text-right font-medium">
                                                 {source?.url ? (
-                                                    <a href={source.url} target="_blank" rel="noopener noreferrer" title={source.label} className="inline-flex items-center gap-1 hover:text-blue-700">
+                                                    <a href={source.url} target="_blank" rel="noopener noreferrer" title={source.label} className="inline-flex items-center gap-1 hover:text-blue-500">
                                                         {c.label} <ExternalLink className="h-3 w-3" />
                                                     </a>
                                                 ) : c.label}

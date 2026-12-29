@@ -15,7 +15,9 @@ export const getSessionUser = cache(async (): Promise<User | null> => {
         id: session.user.id,
         name: session.user.name,
         email: session.user.email,
-        department: isDepartment(session.user.department) ? session.user.department : 'global',
+        image: session.user.image ?? null,
+        // Unknown/non-market departments stay in the member portal instead of falling into GMIT.
+        department: isDepartment(session.user.department) ? session.user.department : 'both',
         teamRole: session.user.teamRole as TeamRole | undefined,
     };
 });

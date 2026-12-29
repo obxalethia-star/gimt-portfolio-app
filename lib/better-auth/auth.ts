@@ -27,6 +27,10 @@ const createAuth = (db: MongooseDb) => betterAuth({
             department: { type: 'string', required: false, defaultValue: 'global', input: true },
             // Position on the team, e.g. executive_global_pm or equity_analyst
             teamRole: { type: 'string', required: false, defaultValue: 'investment_analyst', input: true },
+            // Committee term records are managed by server actions and kept out of the auth session.
+            roleStartedAt: { type: 'string', required: false, input: false, returned: false },
+            serviceHistory: { type: 'json', required: false, input: false, returned: false },
+            termEndRequest: { type: 'json', required: false, input: false, returned: false },
             // Background for the portfolio managers; kept out of the session
             birthday: { type: 'string', required: false, input: true, returned: false },
             education: { type: 'json', required: false, input: true, returned: false },
@@ -75,12 +79,12 @@ const createAuth = (db: MongooseDb) => betterAuth({
                     if (!roleFitsDepartment(teamRole, department)) {
                         throw new APIError('BAD_REQUEST', {
                             message: department === 'both'
-                                ? 'Only the President and Vice President belong to both portfolios'
+                                ? 'Only society-wide executive roles belong to both portfolios'
                                 : 'That role belongs to another department',
                         });
                     }
                     if (isLeadershipRole(teamRole)) {
-                        // One executive and one deputy per department, one President and one Vice President
+                        // One executive and one deputy per department, with one person in each society-wide officer seat
                         const existing = await db.collection('user').findOne({ teamRole });
                         if (existing) {
                             throw new APIError('BAD_REQUEST', { message: `The ${roleLabel(teamRole)} role has already been filled` });

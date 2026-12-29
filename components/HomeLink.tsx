@@ -2,15 +2,16 @@
 
 import Link from "next/link";
 import {usePathname} from "next/navigation";
-import {marketFromPathname, marketHref} from "@/lib/markets";
+import {isAdminRole, isAlumniRole, marketFromPathname, marketHref} from "@/lib/markets";
 
 // The logo returns to the dashboard of whichever team section you're in
-const HomeLink = ({ className, children }: { className?: string; children: React.ReactNode }) => {
+const HomeLink = ({ className, children, userRole, userDepartment }: { className?: string; children: React.ReactNode; userRole?: string | null; userDepartment?: string | null }) => {
     const pathname = usePathname();
     const market = marketFromPathname(pathname);
+    const memberPortalHome = isAlumniRole(userRole) || isAdminRole(userRole) || userDepartment === 'both';
 
     return (
-        <Link href={marketHref(market, '/')} className={className} aria-label={`${market === 'local' ? 'LMIT' : 'GMIT'} Portfolio home`}>
+        <Link href={memberPortalHome ? '/learn' : marketHref(market, '/')} className={className} aria-label={memberPortalHome ? 'Member portal home' : `${market === 'local' ? 'LMIT' : 'GMIT'} Portfolio home`}>
             {children}
         </Link>
     )

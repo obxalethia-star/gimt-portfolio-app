@@ -178,7 +178,7 @@ export const DividendHistoryChart = ({ annual, payments, forwardRate, forwardYie
             <div className="mb-3 flex items-center justify-between gap-3">
                 <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-400">
                     <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm bg-teal-400" /> Payments</span>
-                    <span className="flex items-center gap-1.5"><span className="h-0.5 w-4 bg-[#5862FF]" /> Yearly total</span>
+                    <span className="flex items-center gap-1.5"><span className="h-0.5 w-4 bg-[#114C80]" /> Yearly total</span>
                     <span className="flex items-center gap-1.5"><span className="h-0.5 w-4 bg-[#FDD458]" /> Yield</span>
                 </div>
                 <div className="pill-tabs" role="tablist" aria-label="Years shown">
@@ -205,12 +205,12 @@ export const DividendHistoryChart = ({ annual, payments, forwardRate, forwardYie
                             </g>
                         );
                     })}
-                    <polyline points={amountLine} fill="none" stroke="#5862FF" strokeWidth={2.5} />
+                    <polyline points={amountLine} fill="none" stroke="#114C80" strokeWidth={2.5} />
                     <polyline points={yieldLine} fill="none" stroke="#FDD458" strokeWidth={2} />
                     {isNum(forwardRate) && (
                         <>
-                            {rows[rows.length - 1].amount > 0 && <line x1={cx(rows.length - 1)} y1={yAmount(rows[rows.length - 1].amount)} x2={forwardX} y2={yAmount(forwardRate)} stroke="#5862FF" strokeWidth={2} strokeDasharray="5 4" />}
-                            <circle cx={forwardX} cy={yAmount(forwardRate)} r={4} fill="#5862FF" />
+                            {rows[rows.length - 1].amount > 0 && <line x1={cx(rows.length - 1)} y1={yAmount(rows[rows.length - 1].amount)} x2={forwardX} y2={yAmount(forwardRate)} stroke="#114C80" strokeWidth={2} strokeDasharray="5 4" />}
+                            <circle cx={forwardX} cy={yAmount(forwardRate)} r={4} fill="#114C80" />
                         </>
                     )}
                     {isNum(forwardYield) && <circle cx={forwardX} cy={yYield(forwardYield)} r={4} fill="#FDD458" />}

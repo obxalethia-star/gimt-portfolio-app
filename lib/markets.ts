@@ -165,17 +165,20 @@ export const marketFromPathname = (pathname: string): MarketKey =>
 // Prefixes an app path with the market's base path ('/' becomes '/local' for the local market)
 export const marketHref = (market: MarketKey, path: string) => {
     const base = MARKETS[market].basePath;
+    // The global market dashboard shares the public root with the society site.
+    // Keep the market root logical here so every existing home link lands on /dashboard.
+    if (path === '/') return market === 'global' ? '/dashboard' : base;
     if (!base) return path;
-    return path === '/' ? base : `${base}${path}`;
+    return `${base}${path}`;
 };
 
-// 'both' is the President and Vice President, who oversee the two departments
+// 'both' is for society-wide officer roles that oversee the two departments
 export type Department = MarketKey | 'both';
 
 export const DEPARTMENT_OPTIONS: { value: Department; label: string }[] = [
     { value: 'global', label: 'Global Markets Department' },
     { value: 'local', label: 'Local Markets Department' },
-    { value: 'both', label: 'Both Portfolios (President / Vice President)' },
+    { value: 'both', label: 'Both Portfolios (Society Executive)' },
 ];
 
 export const isDepartment = (value: unknown): value is Department => isMarketKey(value) || value === 'both';
@@ -195,6 +198,10 @@ export const DEPUTY_ROLES: Record<MarketKey, TeamRole> = {
     local: 'deputy_local_pm',
 };
 
+// Society-wide executive roles share the "both" department slot. Secretary General can view both markets,
+// but does not receive administrator management permissions through OVERSIGHT_ROLES.
+export const SOCIETY_EXECUTIVE_ROLES: TeamRole[] = ['president', 'vice_president', 'secretary_general'];
+
 // The President and Vice President see both departments (view only), to monitor the portfolio managers
 export const OVERSIGHT_ROLES: TeamRole[] = ['president', 'vice_president'];
 
@@ -206,6 +213,7 @@ export const ADMIN_ROLE: TeamRole = 'administrator';
 export const ROLE_OPTIONS: { value: TeamRole; label: string }[] = [
     { value: 'president', label: 'President' },
     { value: 'vice_president', label: 'Vice President' },
+    { value: 'secretary_general', label: 'Secretary General' },
     { value: 'executive_global_pm', label: 'Executive Global Markets Portfolio Manager' },
     { value: 'executive_local_pm', label: 'Executive Local Markets Portfolio Manager' },
     { value: 'deputy_global_pm', label: 'Deputy Global Markets Portfolio Manager' },
@@ -222,6 +230,10 @@ export const ROLE_OPTIONS: { value: TeamRole; label: string }[] = [
 
 export const isSignUpRole = (value: unknown): value is TeamRole => ROLE_OPTIONS.some((r) => r.value === value);
 
+export const isAlumniRole = (role: unknown): boolean => role === 'alumni';
+
+export const isSecretaryGeneralRole = (role: unknown): boolean => role === 'secretary_general';
+
 export const isExecutiveRole = (role: unknown): boolean => Object.values(EXECUTIVE_ROLES).includes(role as TeamRole);
 
 export const isOversightRole = (role: unknown): boolean => OVERSIGHT_ROLES.includes(role as TeamRole);
@@ -229,17 +241,17 @@ export const isOversightRole = (role: unknown): boolean => OVERSIGHT_ROLES.inclu
 export const isAdminRole = (role: unknown): boolean => role === ADMIN_ROLE;
 
 // Single seats: one executive and one deputy per department, one President and one Vice President
-export const LEADERSHIP_ROLES: TeamRole[] = [...Object.values(EXECUTIVE_ROLES), ...Object.values(DEPUTY_ROLES), ...OVERSIGHT_ROLES];
+export const LEADERSHIP_ROLES: TeamRole[] = [...Object.values(EXECUTIVE_ROLES), ...Object.values(DEPUTY_ROLES), ...SOCIETY_EXECUTIVE_ROLES];
 
 export const isLeadershipRole = (role: unknown): boolean => LEADERSHIP_ROLES.includes(role as TeamRole);
 
 // The department a leadership role belongs to (sub-committee roles belong to either Global or Local)
 export const departmentForLeadershipRole = (role: unknown): Department | null => {
-    if (isOversightRole(role)) return 'both';
+    if (SOCIETY_EXECUTIVE_ROLES.includes(role as TeamRole)) return 'both';
     return (['global', 'local'] as MarketKey[]).find((d) => EXECUTIVE_ROLES[d] === role || DEPUTY_ROLES[d] === role) ?? null;
 };
 
-// Whether a role can be held in a department: 'both' is only for the President and Vice President
+// Whether a role can be held in a department: 'both' is reserved for society-wide officers
 export const roleFitsDepartment = (role: unknown, department: unknown): boolean => {
     const seatOf = departmentForLeadershipRole(role);
     if (department === 'both') return seatOf === 'both';
@@ -247,27 +259,32 @@ export const roleFitsDepartment = (role: unknown, department: unknown): boolean 
 };
 
 export const roleLabel = (role?: string | null) =>
-    role === ADMIN_ROLE ? 'Administrator' : ROLE_OPTIONS.find((r) => r.value === role)?.label ?? 'Team member';
+    role === ADMIN_ROLE ? 'Administrator' : isAlumniRole(role) ? 'Alumni' : ROLE_OPTIONS.find((r) => r.value === role)?.label ?? 'Team member';
 
 type TeamMember = { department?: string | null; teamRole?: string | null } | null | undefined;
 
-// The executives, President, Vice President and administrators can move between the Global and Local sections
-export const canSwitchMarkets = (role: unknown): boolean => isExecutiveRole(role) || isOversightRole(role) || isAdminRole(role);
+// Portfolio executives, society-wide officers and administrators can move between the Global and Local sections
+export const canSwitchMarkets = (role: unknown): boolean => isExecutiveRole(role) || isOversightRole(role) || isSecretaryGeneralRole(role) || isAdminRole(role);
 
 // Executive PMs, the President and Vice President add administrators from their profile page
 export const canCreateAdministrators = (role: unknown): boolean => isExecutiveRole(role) || isOversightRole(role);
 
 // Members only see their own department's section
-export const canAccessMarket = (user: TeamMember, market: MarketKey): boolean =>
-    !!user && (marketForDepartment(user.department) === market || canSwitchMarkets(user.teamRole));
+export const canAccessMarket = (user: TeamMember, market: MarketKey): boolean => {
+    if (!user || isAlumniRole(user.teamRole)) return false;
+    if (isAdminRole(user.teamRole) || isOversightRole(user.teamRole)) return true;
+    if (user.department === market) return true;
+    return isExecutiveRole(user.teamRole) && isMarketKey(user.department);
+};
 
 // What a member may do with a department's team portfolio. 'observer' is view only: the other department's
-// executive, and the President and Vice President for both portfolios. Administrators propose changes to
+// executive, society-wide officers and administrators. Administrators propose changes to
 // either portfolio, which that department's executive signs like anyone else's
 export const portfolioAuthority = (user: TeamMember, market: MarketKey): PortfolioAuthority | null => {
     if (!user) return null;
+    if (isAlumniRole(user.teamRole)) return null;
     if (isAdminRole(user.teamRole)) return 'member';
-    if (isOversightRole(user.teamRole)) return 'observer';
+    if (isOversightRole(user.teamRole) || isSecretaryGeneralRole(user.teamRole)) return 'observer';
     if (marketForDepartment(user.department) !== market) return isExecutiveRole(user.teamRole) ? 'observer' : null;
     if (user.teamRole === EXECUTIVE_ROLES[market]) return 'executive';
     if (user.teamRole === DEPUTY_ROLES[market]) return 'deputy';
@@ -277,9 +294,12 @@ export const portfolioAuthority = (user: TeamMember, market: MarketKey): Portfol
 // Users land on their own department's dashboard (the President and Vice President start on Global)
 export const marketForDepartment = (department?: string | null): MarketKey => (department === 'local' ? 'local' : 'global');
 
-// Where a user lands after signing in, or when they open a page they can't use
-export const homeHref = (user: TeamMember): string =>
-    isAdminRole(user?.teamRole) ? '/admin' : marketHref(marketForDepartment(user?.department), '/');
+// Where a user lands after signing in, or when they open a page they can't use.
+// Society-wide members, administrators and alumni start in the shared member portal.
+export const homeHref = (user: TeamMember): string => {
+    if (isAdminRole(user?.teamRole) || isAlumniRole(user?.teamRole) || !isMarketKey(user?.department)) return '/learn';
+    return marketHref(marketForDepartment(user.department), '/');
+};
 
 // Dashboard sections the administrator can show or hide, per department
 export const DASHBOARD_SECTIONS: Record<MarketKey, { key: string; label: string }[]> = {

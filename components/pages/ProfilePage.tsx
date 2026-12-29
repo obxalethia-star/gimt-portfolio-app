@@ -6,7 +6,9 @@ import ExitAdminModeButton from "@/components/profile/ExitAdminModeButton";
 import BirthdayEditor from "@/components/profile/BirthdayEditor";
 import AdminActivityLog from "@/components/profile/AdminActivityLog";
 import EmailSettings from "@/components/profile/EmailSettings";
+import TermEndWorkflow from "@/components/profile/TermEndWorkflow";
 import {getAdminActivity, getAdministrators, getMyProfile} from "@/lib/actions/profile.actions";
+import {getPendingTermEndRequests} from "@/lib/actions/term-end.actions";
 import {isInAdminMode} from "@/lib/admin-mode";
 import {canCreateAdministrators, departmentLabel, isAdminRole, roleLabel} from "@/lib/markets";
 import {
@@ -64,7 +66,7 @@ const ExperienceMeter = ({ value }: { value?: string }) => {
 
 // Your account, your background from sign-up, and (for the executives, President and Vice President) administrator mode
 const ProfilePage = async () => {
-    const [profile, adminMode] = await Promise.all([getMyProfile(), isInAdminMode()]);
+    const [profile, adminMode, pendingTermEndRequests] = await Promise.all([getMyProfile(), isInAdminMode(), getPendingTermEndRequests()]);
     if (!profile) redirect('/sign-in');
 
     const isAdmin = isAdminRole(profile.teamRole);
@@ -106,6 +108,8 @@ const ProfilePage = async () => {
             </section>
 
             {profile.emailSettings.length > 0 && <EmailSettings settings={profile.emailSettings} />}
+
+            {!isAdmin && <TermEndWorkflow profile={profile} pendingRequests={pendingTermEndRequests} />}
 
             {isAdmin ? (
                 <section className="dash-panel flex flex-col gap-4">

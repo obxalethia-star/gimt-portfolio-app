@@ -10,8 +10,13 @@ import {connectToDatabase} from "@/database/mongoose";
 import {homeHref, isAdminRole, LEADERSHIP_ROLES} from "@/lib/markets";
 
 // Better Auth rejections (e.g. a filled executive role) carry a message the user should see
-const authErrorMessage = (e: unknown, fallback: string) =>
-    e instanceof APIError ? (e.body?.message ?? e.message ?? fallback) : fallback;
+const authErrorMessage = (e: unknown, fallback: string) => {
+    if (e instanceof APIError) return e.body?.message ?? e.message ?? fallback;
+    if (e instanceof Error && (e.name === 'MongooseServerSelectionError' || e.message.includes('Could not connect to any servers'))) {
+        return 'The member database is unreachable. Check the network connection and try again.';
+    }
+    return fallback;
+};
 
 export const signUpWithEmail = async ({ email, password, fullName, department, teamRole, country, ...profile }: SignUpFormData) => {
     try {
@@ -57,7 +62,7 @@ export const signInWithEmail = async ({ email, password }: SignInFormData) => {
         return { success: true, data: response, home: homeHref(response.user as { department?: string; teamRole?: string }) }
     } catch (e) {
         console.log('Sign in failed', e)
-        return { success: false, error: 'Sign in failed' }
+        return { success: false, error: authErrorMessage(e, 'Sign in failed') }
     }
 }
 

@@ -28,7 +28,7 @@ type Pane = 'rsi' | 'macd';
 
 const C = {
     up: '#0FEDBE', down: '#FF495B', text: '#9095A1', grid: 'rgba(48, 51, 58, 0.5)', border: '#30333A',
-    accent: '#5862FF', amber: '#FDD458', navy: '#215D8B', pink: '#E879F9', muted: 'rgba(144,149,161,0.6)',
+    accent: '#114C80', amber: '#FDD458', navy: '#215D8B', pink: '#E879F9', muted: 'rgba(144,149,161,0.6)',
 };
 const OVERLAYS: { key: Overlay; label: string; color: string }[] = [
     { key: 'volume', label: 'Volume', color: C.muted },

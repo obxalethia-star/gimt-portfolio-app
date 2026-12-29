@@ -4,11 +4,34 @@ import {getAuth} from "@/lib/better-auth/auth";
 import {headers} from "next/headers";
 import {redirect} from "next/navigation";
 import {homeHref} from "@/lib/markets";
+import {getSessionCookie} from "better-auth/cookies";
 
 const Layout = async ({ children }: { children : React.ReactNode }) => {
     // Read the request first: it marks the page as per-request, so builds never touch the database
     const requestHeaders = await headers()
-    const session = await (await getAuth()).api.getSession({ headers: requestHeaders })
+    const hasSessionCookie = getSessionCookie(requestHeaders)
+    const session = hasSessionCookie
+        ? await (async () => {
+            let timeout: ReturnType<typeof setTimeout> | undefined;
+            const timeoutFallback = new Promise<null>((resolve) => {
+                timeout = setTimeout(() => resolve(null), 2500);
+            });
+            const sessionLookup = (async () => {
+                try {
+                    return await (await getAuth()).api.getSession({ headers: requestHeaders })
+                } catch (error) {
+                    // Keep the sign-in form available if Atlas is unreachable; authentication still requires the database.
+                    console.error('Auth layout session lookup failed:', error instanceof Error ? error.message : error)
+                    return null
+                }
+            })();
+            try {
+                return await Promise.race([sessionLookup, timeoutFallback]);
+            } finally {
+                if (timeout) clearTimeout(timeout);
+            }
+        })()
+        : null;
 
     if(session?.user) redirect(homeHref(session.user as { department?: string; teamRole?: string }))
 

@@ -11,7 +11,7 @@ import {cn, formatPrice} from "@/lib/utils";
 const STATUS: Record<ProposalStatus, { label: string; className: string }> = {
     pending: { label: 'Awaiting executive', className: 'bg-yellow-400/15 text-yellow-400' },
     delegated: { label: 'Delegated to deputy', className: 'bg-blue-400/20 text-blue-300' },
-    co_authorized: { label: 'Co-authorised · awaiting executive signature', className: 'bg-purple-500/15 text-purple-300' },
+    co_authorized: { label: 'Co-authorised · awaiting executive signature', className: 'bg-blue-500/15 text-gray-300' },
     executed: { label: 'Executed', className: 'bg-green-500/15 text-green-400' },
     rejected: { label: 'Rejected', className: 'bg-red-500/15 text-red-400' },
     cancelled: { label: 'Cancelled', className: 'bg-gray-600 text-gray-400' },

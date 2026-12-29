@@ -3,6 +3,7 @@ export const NAV_ITEMS = [
     { href: '/search', label: 'Search' },
     { href: '/watchlist', label: 'Watchlist' },
     { href: '/news', label: 'News' },
+    { href: '/learn', label: 'Learn' },
 ];
 
 export const ALERT_TYPE_OPTIONS = [

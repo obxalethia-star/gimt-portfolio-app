@@ -12,6 +12,7 @@ import { TeamHolding } from "@/database/models/team-holding.model";
 import { advanceCollection } from "@/lib/valuation/collect";
 import { getFormattedTodayDate } from "@/lib/utils";
 import { connectToDatabase } from "@/database/mongoose";
+import { indexLearningBook } from "@/lib/learning/book-indexer";
 import { AlertModel } from "@/database/models/alert.model";
 import { ALERT_CHECK_CRON, ALERT_FREQUENCY_MS } from "@/lib/constants";
 import { BRANDS, brandFor } from "@/lib/brand";
@@ -319,4 +320,11 @@ export const collectCompanyFinancials = inngest.createFunction(
         }
         return { success: true, phase: 'paused' };
     }
+)
+
+// Builds a searchable, page-addressable index for an approved member learning book.
+export const indexLearningBookFunction = inngest.createFunction(
+    { id: 'index-learning-book', retries: 2, concurrency: { limit: 1 } },
+    { event: 'app/learning-book.index' },
+    async ({ event, step }) => step.run('index-approved-book', () => indexLearningBook(String(event.data.bookId)))
 )

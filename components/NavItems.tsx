@@ -6,31 +6,35 @@ import {usePathname} from "next/navigation";
 import SearchCommand from "@/components/SearchCommand";
 import {NavLinkContent} from "@/components/RollText";
 import {cn} from "@/lib/utils";
-import {marketFromPathname, marketHref} from "@/lib/markets";
+import {isAlumniRole, marketFromPathname, marketHref} from "@/lib/markets";
 
 type NavItemsProps = {
     initialStocks: StockWithWatchlistStatus[];
     initialLocalStocks: StockWithWatchlistStatus[];
     // Administrators also get a link to their console
     showAdmin?: boolean;
+    userRole?: string | null;
     className?: string;
 };
 
-const NavItems = ({ initialStocks, initialLocalStocks, showAdmin = false, className }: NavItemsProps) => {
+const NavItems = ({ initialStocks, initialLocalStocks, showAdmin = false, userRole, className }: NavItemsProps) => {
     const pathname = usePathname()
     // Links stay inside the Local Markets (LMIT) section while you're in it
     const market = marketFromPathname(pathname)
+    const hrefFor = (path: string) => path.startsWith('/learn') ? path : marketHref(market, path)
+    const navItems = isAlumniRole(userRole) ? NAV_ITEMS.filter(({ href }) => href === '/learn') : NAV_ITEMS;
 
     const isActive = (path: string) => {
-        const href = marketHref(market, path);
+        const href = hrefFor(path);
         if (path === '/') return pathname === href;
+        if (path === '/learn') return pathname === '/learn' || pathname.startsWith('/learn/');
 
         return pathname.startsWith(href);
     }
 
     return (
         <ul className={cn("nav-list", className)}>
-            {NAV_ITEMS.map(({ href, label }) => {
+            {navItems.map(({ href, label }) => {
                 if(href === '/search') return (
                     <li key="search-trigger">
                         <SearchCommand
@@ -47,7 +51,7 @@ const NavItems = ({ initialStocks, initialLocalStocks, showAdmin = false, classN
 
                 return <li key={href}>
                     <Link
-                        href={marketHref(market, href)}
+                        href={hrefFor(href)}
                         className="nav-link"
                         aria-label={label}
                         data-active={isActive(href)}

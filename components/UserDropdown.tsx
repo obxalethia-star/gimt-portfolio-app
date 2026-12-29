@@ -13,7 +13,7 @@ import {Briefcase, ChevronsUpDown, LogOut, ShieldOff, UserRound} from "lucide-re
 import RollText from "@/components/RollText";
 import {signOut} from "@/lib/actions/auth.actions";
 import {exitAdminMode} from "@/lib/actions/profile.actions";
-import {marketFromPathname, marketHref} from "@/lib/markets";
+import {isAlumniRole, marketFromPathname, marketHref} from "@/lib/markets";
 
 export const UserInitial = ({ name, className }: { name: string; className?: string }) => (
     <span className={`nav-avatar ${className ?? ''}`} aria-hidden="true">
@@ -25,6 +25,7 @@ const UserDropdown = ({ user, canExitAdminMode = false }: { user: User; canExitA
     const router = useRouter();
     const pathname = usePathname();
     const portfolioHref = marketHref(marketFromPathname(pathname), '/portfolio');
+    const alumni = isAlumniRole(user.teamRole);
 
     const handleSignOut = async () => {
         await signOut();
@@ -64,11 +65,11 @@ const UserDropdown = ({ user, canExitAdminMode = false }: { user: User; canExitA
                     <UserRound className="relative h-4 w-4 text-white" />
                     <RollText>Profile</RollText>
                 </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => router.push(portfolioHref)} className="nav-menu-item rounded-none px-2 pt-2 pb-1.5 text-sm cursor-pointer focus:bg-transparent focus:text-white">
+                {!alumni && <DropdownMenuItem onClick={() => router.push(portfolioHref)} className="nav-menu-item rounded-none px-2 pt-2 pb-1.5 text-sm cursor-pointer focus:bg-transparent focus:text-white">
                     <span className="nav-fill" aria-hidden="true" />
                     <Briefcase className="relative h-4 w-4 text-white" />
                     <RollText>Portfolio</RollText>
-                </DropdownMenuItem>
+                </DropdownMenuItem>}
                 {canExitAdminMode && (
                     <DropdownMenuItem onClick={handleExitAdminMode} className="nav-menu-item rounded-none px-2 pt-2 pb-1.5 text-sm cursor-pointer focus:bg-transparent focus:text-white">
                         <span className="nav-fill" aria-hidden="true" />

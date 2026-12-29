@@ -96,7 +96,7 @@ const ValuationReportView = ({ report }: { report: ValuationReport }) => {
                         <tbody>
                             {fairValue.models.map((model, i) => (
                                 <tr key={model.key} className="border-t border-gray-800">
-                                    <td className="py-2 text-gray-100">{model.label}{i === 0 && <span className="ml-2 rounded bg-[#5862FF]/20 px-1.5 text-[10px] text-[#5862FF]">headline</span>}
+                                    <td className="py-2 text-gray-100">{model.label}{i === 0 && <span className="ml-2 rounded bg-[#114C80]/20 px-1.5 text-[10px] text-[#114C80]">headline</span>}
                                         {model.note && <span className="block text-xs text-gray-500">{model.note}</span>}</td>
                                     <td className="py-2 text-right tabular-nums text-gray-100">{p(model.perShare)}</td>
                                     <td className="py-2 text-right tabular-nums text-gray-100">{r(model.enterpriseValue)}</td>
@@ -282,8 +282,8 @@ const ValuationReportView = ({ report }: { report: ValuationReport }) => {
                     <div className="dash-panel">
                         <h3 className="mb-4 font-semibold text-gray-100">Key information</h3>
                         <div className="mb-4 grid grid-cols-2 gap-4">
-                            <div className="border-l-4 border-[#5862FF] pl-3"><p className="text-xl font-semibold text-gray-100">{pct(dividends.yield, 2)}</p><p className="text-xs text-gray-500">Dividend yield</p></div>
-                            <div className="border-l-4 border-[#5862FF] pl-3"><p className="text-xl font-semibold text-gray-100">{pct(dividends.buybackYield, 2)}</p><p className="text-xs text-gray-500">Buyback yield</p></div>
+                            <div className="border-l-4 border-[#114C80] pl-3"><p className="text-xl font-semibold text-gray-100">{pct(dividends.yield, 2)}</p><p className="text-xs text-gray-500">Dividend yield</p></div>
+                            <div className="border-l-4 border-[#114C80] pl-3"><p className="text-xl font-semibold text-gray-100">{pct(dividends.buybackYield, 2)}</p><p className="text-xs text-gray-500">Buyback yield</p></div>
                         </div>
                         <dl className="flex flex-col text-sm">
                             {[
@@ -383,7 +383,7 @@ const ValuationReportView = ({ report }: { report: ValuationReport }) => {
                     </div>
                     <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
                         {s?.address && <span className="text-gray-400">{s.address}</span>}
-                        {s?.website && <a href={s.website} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-blue-700 hover:underline">{s.website.replace(/^https?:\/\//, '')} <ExternalLink className="h-3 w-3" /></a>}
+                        {s?.website && <a href={s.website} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-blue-500 hover:underline">{s.website.replace(/^https?:\/\//, '')} <ExternalLink className="h-3 w-3" /></a>}
                         {s?.nextEarningsDate && <span className="text-gray-400">Next results: {date(s.nextEarningsDate)}</span>}
                     </div>
                 </div>
@@ -398,7 +398,7 @@ const ValuationReportView = ({ report }: { report: ValuationReport }) => {
                             <ul className="flex flex-col gap-2 text-sm">
                                 {report.documents.map((d) => (
                                     <li key={d.url} className="flex items-start justify-between gap-3">
-                                        <a href={d.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-w-0 items-center gap-1 text-gray-100 hover:text-blue-700">
+                                        <a href={d.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-w-0 items-center gap-1 text-gray-100 hover:text-blue-500">
                                             <span className="truncate capitalize">{d.title}</span> <span className="text-xs text-gray-500">({d.type === 'interim' ? 'half year' : 'full year'})</span> <ExternalLink className="h-3 w-3 shrink-0" />
                                         </a>
                                         <span className={`shrink-0 text-xs ${d.status === 'read' ? 'text-teal-400' : d.status === 'failed' ? 'text-red-500' : 'text-gray-500'}`}>
@@ -415,7 +415,7 @@ const ValuationReportView = ({ report }: { report: ValuationReport }) => {
                             {report.sources.map((src) => (
                                 <li key={`${src.label}${src.url}`}>
                                     {src.url ? (
-                                        <a href={src.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-gray-100 hover:text-blue-700">{src.label} <ExternalLink className="h-3 w-3" /></a>
+                                        <a href={src.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-gray-100 hover:text-blue-500">{src.label} <ExternalLink className="h-3 w-3" /></a>
                                     ) : <span className="text-gray-100">{src.label}</span>}
                                 </li>
                             ))}

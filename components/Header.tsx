@@ -22,13 +22,13 @@ const Header = async ({ user }: { user: User }) => {
         <header className="nav-shell">
             <div className="container">
                 <div className="nav-bar">
-                    <HomeLink className="nav-logo">
+                        <HomeLink userRole={user.teamRole} userDepartment={user.department} className="nav-logo">
                         <TeamLogo department={user.department} />
                     </HomeLink>
 
                     <div className="hidden md:flex items-center gap-6">
                         <nav>
-                            <NavItems initialStocks={initialStocks} initialLocalStocks={initialLocalStocks} showAdmin={isAdmin} />
+                            <NavItems initialStocks={initialStocks} initialLocalStocks={initialLocalStocks} showAdmin={isAdmin} userRole={user.teamRole} />
                         </nav>
                         <UserDropdown user={user} canExitAdminMode={canExitAdminMode} />
                     </div>

@@ -7,6 +7,7 @@ declare global {
     type TeamRole =
         | 'president'
         | 'vice_president'
+        | 'secretary_general'
         | 'administrator'
         | 'executive_global_pm'
         | 'executive_local_pm'
@@ -19,7 +20,8 @@ declare global {
         | 'equity_researcher'
         | 'quantitative_researcher'
         | 'quantitative_developer'
-        | 'trader';
+        | 'trader'
+        | 'alumni';
 
     type SignInFormData = {
         email: string;
@@ -126,8 +128,49 @@ declare global {
         id: string;
         name: string;
         email: string;
+        image?: string | null;
         department?: Department;
         teamRole?: TeamRole;
+    };
+
+    type TermEndApprovalView = {
+        id: string;
+        name: string;
+        teamRole: TeamRole;
+        approvedAt: string;
+    };
+
+    // Historical roles remain on the member's Better Auth user record after their current role becomes Alumni.
+    type MemberServiceHistoryEntry = {
+        teamRole: Exclude<TeamRole, 'administrator' | 'alumni'>;
+        department: Department;
+        termYear: number | null;
+        startedAt: string | null;
+        endedAt: string | null;
+        approvals?: TermEndApprovalView[];
+        recordedAs?: 'approved-term-end' | 'historical-migration';
+    };
+
+    type TermEndRequestView = {
+        requestId: string;
+        status: 'pending' | 'completed';
+        teamRole: Exclude<TeamRole, 'administrator' | 'alumni'>;
+        department: Department;
+        termYear: number | null;
+        requestedAt: string;
+        approvals: TermEndApprovalView[];
+        completedAt?: string;
+    };
+
+    type PendingTermEndRequestView = {
+        requestId: string;
+        memberId: string;
+        memberName: string;
+        teamRole: Exclude<TeamRole, 'administrator' | 'alumni'>;
+        department: Department;
+        termYear: number | null;
+        requestedAt: string;
+        approvals: TermEndApprovalView[];
     };
 
     type UserForNewsEmail = User;
@@ -337,6 +380,8 @@ declare global {
         teamRole: TeamRole | null;
         linkedinUrl?: string;
         joinedAt: string | null;
+        roleStartedAt: string | null;
+        serviceHistory: MemberServiceHistoryEntry[];
     };
 
     // An administrator account as executives, the President and Vice President see it on their profile page
@@ -358,6 +403,9 @@ declare global {
         department: Department;
         teamRole: TeamRole | null;
         joinedAt: string | null;
+        roleStartedAt: string | null;
+        serviceHistory: MemberServiceHistoryEntry[];
+        termEndRequest: TermEndRequestView | null;
     };
 
     // A line in the administrator activity log on the executives', President's and Vice President's profiles

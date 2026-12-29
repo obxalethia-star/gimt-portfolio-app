@@ -3,7 +3,7 @@ import type {Indicator} from "@/lib/valuation/model";
 
 export const LearnLink = ({ href, children = 'What is this?' }: { href?: string; children?: React.ReactNode }) =>
     href ? (
-        <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs text-blue-700 hover:underline">
+        <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs text-blue-500 hover:underline">
             {children} <ExternalLink className="h-3 w-3" aria-hidden="true" />
         </a>
     ) : null;

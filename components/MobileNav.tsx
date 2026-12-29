@@ -9,7 +9,7 @@ import RollText, {NavLinkContent} from "@/components/RollText";
 import {UserInitial} from "@/components/UserDropdown";
 import {signOut} from "@/lib/actions/auth.actions";
 import {exitAdminMode} from "@/lib/actions/profile.actions";
-import {marketFromPathname, marketHref} from "@/lib/markets";
+import {isAlumniRole, marketFromPathname, marketHref} from "@/lib/markets";
 
 type MobileNavProps = {
     user: User;
@@ -23,6 +23,7 @@ const MobileNav = ({ user, initialStocks, initialLocalStocks, showAdmin = false,
     const router = useRouter();
     const pathname = usePathname();
     const portfolioHref = marketHref(marketFromPathname(pathname), '/portfolio');
+    const alumni = isAlumniRole(user.teamRole);
     const [open, setOpen] = useState(false);
 
     useEffect(() => {
@@ -67,12 +68,12 @@ const MobileNav = ({ user, initialStocks, initialLocalStocks, showAdmin = false,
                     onClick={(e) => { if ((e.target as HTMLElement).closest('a')) setOpen(false) }}
                 >
                     <nav>
-                        <NavItems initialStocks={initialStocks} initialLocalStocks={initialLocalStocks} showAdmin={showAdmin} className="nav-list-mobile" />
+                        <NavItems initialStocks={initialStocks} initialLocalStocks={initialLocalStocks} showAdmin={showAdmin} userRole={user.teamRole} className="nav-list-mobile" />
                     </nav>
 
-                    <Link href={portfolioHref} className="nav-link w-full justify-center" aria-label="Portfolio" data-active={pathname.startsWith(portfolioHref)}>
+                    {!alumni && <Link href={portfolioHref} className="nav-link w-full justify-center" aria-label="Portfolio" data-active={pathname.startsWith(portfolioHref)}>
                         <NavLinkContent label="Portfolio" />
-                    </Link>
+                    </Link>}
 
                     <Link href="/profile" className="nav-link w-full justify-center" aria-label="Profile" data-active={pathname.startsWith('/profile')}>
                         <NavLinkContent label="Profile" />

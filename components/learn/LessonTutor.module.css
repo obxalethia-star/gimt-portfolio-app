@@ -1,0 +1,232 @@
+.panel {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid color-mix(in srgb, var(--color-blue-500) 35%, transparent);
+  background: var(--color-gray-800);
+}
+
+.panel h2 {
+  margin: 7px 0 8px;
+  font: 500 20px/1.2 var(--font-geist-sans), sans-serif;
+  letter-spacing: -.035em;
+}
+
+.intro,
+.privacy,
+.status,
+.message p,
+.source p,
+.source small {
+  color: var(--color-gray-400);
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.intro,
+.privacy {
+  margin: 0;
+}
+
+.privacy {
+  margin-top: 8px;
+  color: var(--color-gray-500);
+}
+
+.form {
+  margin-top: 13px;
+  display: grid;
+  gap: 8px;
+}
+
+.label {
+  color: var(--color-gray-300);
+  font-size: 10px;
+}
+
+.input {
+  width: 100%;
+  min-height: 94px;
+  padding: 11px;
+  border: 1px solid color-mix(in srgb, var(--color-gray-500) 30%, transparent);
+  background: var(--color-gray-900);
+  color: var(--color-gray-200);
+  font: 400 11px/1.65 var(--font-geist-sans), sans-serif;
+  resize: vertical;
+}
+
+.input:focus-visible,
+.send:focus-visible,
+.searchButton:focus-visible,
+.source a:focus-visible {
+  outline: 2px solid var(--color-blue-500);
+  outline-offset: 2px;
+}
+
+.input:disabled {
+  opacity: .7;
+}
+
+.formFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+}
+
+.formFooter span {
+  color: var(--color-gray-500);
+  font: 400 8px var(--font-geist-mono), monospace;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.send,
+.searchButton {
+  min-height: 34px;
+  padding: 0 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  background: var(--color-blue-500);
+  color: var(--color-gray-300);
+  cursor: pointer;
+  font: 500 9px var(--font-geist-mono), monospace;
+  text-transform: uppercase;
+}
+
+.searchButton {
+  border: 1px solid color-mix(in srgb, var(--color-blue-500) 45%, transparent);
+  background: transparent;
+  color: var(--color-blue-500);
+}
+
+.send:disabled,
+.searchButton:disabled {
+  cursor: not-allowed;
+  opacity: .55;
+}
+
+.status {
+  min-height: 16px;
+  margin: 2px 0 0;
+}
+
+.status[data-state="error"] {
+  color: var(--color-yellow-400);
+}
+
+.status[data-state="success"] {
+  color: var(--color-blue-500);
+}
+
+.conversation {
+  margin-top: 17px;
+  display: grid;
+  gap: 10px;
+}
+
+.message {
+  padding: 12px;
+  border: 1px solid color-mix(in srgb, var(--color-gray-500) 20%, transparent);
+  overflow-wrap: anywhere;
+}
+
+.message[data-role="user"] {
+  border-left: 2px solid var(--color-gray-500);
+}
+
+.message[data-role="assistant"] {
+  border-left: 2px solid var(--color-blue-500);
+}
+
+.messageLabel {
+  color: var(--color-gray-500);
+  font: 400 8px var(--font-geist-mono), monospace;
+  text-transform: uppercase;
+}
+
+.message p {
+  margin: 7px 0 0;
+  color: var(--color-gray-200);
+  white-space: pre-wrap;
+}
+
+.sourceList {
+  margin-top: 10px;
+  display: grid;
+  gap: 7px;
+}
+
+.source {
+  padding: 9px;
+  border: 1px solid color-mix(in srgb, var(--color-gray-500) 19%, transparent);
+  background: color-mix(in srgb, var(--color-gray-900) 70%, transparent);
+}
+
+.source[data-recommended="true"] {
+  border-color: color-mix(in srgb, var(--color-blue-500) 45%, transparent);
+}
+
+.sourceHeading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.sourceHeading strong {
+  color: var(--color-gray-200);
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.sourceHeading span {
+  color: var(--color-blue-500);
+  font: 400 8px var(--font-geist-mono), monospace;
+  text-transform: uppercase;
+}
+
+.source p {
+  margin: 5px 0 0;
+}
+
+.source small {
+  display: block;
+  margin-top: 4px;
+  color: var(--color-gray-500);
+}
+
+.source a {
+  margin-top: 7px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--color-blue-500);
+  font-size: 9px;
+}
+
+.messageFoot {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+}
+
+.messageFoot p {
+  margin: 0;
+  color: var(--color-gray-500);
+  font-size: 9px;
+}
+
+@media (max-width: 520px) {
+  .panel {
+    padding: 15px;
+  }
+}

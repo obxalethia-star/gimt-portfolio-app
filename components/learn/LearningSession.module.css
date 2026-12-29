@@ -1,0 +1,1269 @@
+.page {
+  gap: 18px;
+}
+
+.backLink {
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--color-blue-500);
+  font-size: 11px;
+}
+
+.hero {
+  min-height: 170px;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(300px, .8fr);
+  align-items: start;
+  gap: 14px;
+}
+
+.mainColumn,
+.sideColumn {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.panel {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid color-mix(in srgb, var(--color-gray-500) 22%, transparent);
+  background: var(--color-gray-800);
+}
+
+.panel h2 {
+  margin: 7px 0 9px;
+  font: 500 20px/1.2 var(--font-geist-sans), sans-serif;
+  letter-spacing: -.035em;
+}
+
+.panel p {
+  margin: 0;
+  color: var(--color-gray-400);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.panel ul {
+  margin: 12px 0 0;
+  padding-left: 17px;
+  color: var(--color-gray-400);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.panel li + li {
+  margin-top: 6px;
+}
+
+.materialPanel {
+  padding: 24px;
+}
+
+.materialPanel h2 {
+  margin-bottom: 12px;
+  font-size: 24px;
+}
+
+.materialFraming {
+  max-width: 76ch;
+  padding: 12px 14px;
+  border-left: 2px solid var(--color-blue-500);
+  background: color-mix(in srgb, var(--color-blue-500) 7%, var(--color-gray-800));
+  font-size: 12px !important;
+}
+
+.materialSection {
+  max-width: 78ch;
+  margin-top: 26px;
+}
+
+.materialSection h3,
+.materialExercise h3,
+.materialSources h3 {
+  margin: 0 0 10px;
+  color: var(--color-gray-200);
+  font: 500 16px/1.35 var(--font-geist-sans), sans-serif;
+  letter-spacing: -.02em;
+}
+
+.materialSection p,
+.materialExercise > p {
+  color: var(--color-gray-300) !important;
+  font-size: 13px !important;
+  line-height: 1.85 !important;
+}
+
+.materialSection p + p {
+  margin-top: 11px !important;
+}
+
+.materialSection ul,
+.materialExercise ol {
+  margin: 12px 0 0;
+  padding-left: 21px;
+  color: var(--color-gray-300);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.materialExample {
+  margin-top: 13px;
+  padding: 13px 15px;
+  border: 1px solid color-mix(in srgb, var(--color-gray-500) 22%, transparent);
+  background: color-mix(in srgb, var(--color-gray-900) 66%, transparent);
+}
+
+.materialExample strong,
+.materialDeliverable strong {
+  color: var(--color-blue-500);
+  font-size: 11px;
+}
+
+.materialExample p {
+  margin-top: 5px !important;
+}
+
+.materialExercise {
+  margin-top: 28px;
+  padding: 18px;
+  border-left: 2px solid var(--color-blue-500);
+  background: color-mix(in srgb, var(--color-blue-500) 6%, var(--color-gray-800));
+}
+
+.materialExercise h3 {
+  margin-top: 6px;
+}
+
+.materialExercise ol li + li {
+  margin-top: 7px;
+}
+
+.materialDeliverable {
+  margin-top: 14px !important;
+}
+
+.materialSources {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid color-mix(in srgb, var(--color-gray-500) 22%, transparent);
+}
+
+.materialSources h3 {
+  font-size: 13px;
+}
+
+.materialSources ul {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  list-style: none;
+}
+
+.materialSources li {
+  display: grid;
+  gap: 3px;
+}
+
+.materialSources a {
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--color-blue-500);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.materialSources span {
+  color: var(--color-gray-500);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.prerequisites {
+  margin-top: 15px !important;
+  padding-top: 12px;
+  border-top: 1px solid color-mix(in srgb, var(--color-gray-500) 22%, transparent);
+}
+
+.outlineList {
+  max-height: 320px;
+  margin: 12px 0 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+
+.outlineList li {
+  border-top: 1px solid color-mix(in srgb, var(--color-gray-500) 17%, transparent);
+}
+
+.outlineList li[data-active="true"] {
+  border-left: 2px solid var(--color-blue-500);
+  background: color-mix(in srgb, var(--color-blue-500) 7%, var(--color-gray-800));
+}
+
+.outlineList a {
+  min-height: 44px;
+  padding: 8px 9px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--color-gray-300);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.outlineList li[data-active="true"] a,
+.outlineList a:hover {
+  color: var(--color-blue-500);
+}
+
+.outlineList small {
+  flex: 0 0 auto;
+  color: var(--color-gray-500);
+  font: 400 8px var(--font-geist-mono), monospace;
+  text-transform: uppercase;
+}
+
+.stepList {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: learning-step;
+  display: grid;
+  gap: 9px;
+}
+
+.stepList li {
+  min-height: 48px;
+  padding: 13px 14px;
+  border: 1px solid color-mix(in srgb, var(--color-gray-500) 20%, transparent);
+  color: var(--color-gray-300);
+  font-size: 11px;
+  line-height: 1.6;
+  counter-increment: learning-step;
+}
+
+.stepList li::before {
+  content: counter(learning-step, decimal-leading-zero) " / ";
+  margin-right: 8px;
+  color: var(--color-blue-500);
+  font: 400 9px var(--font-geist-mono), monospace;
+}
+
+.practicePanel {
+  border-color: color-mix(in srgb, var(--color-blue-500) 34%, transparent);
+}
+
+.checkpointPanel {
+  background: color-mix(in srgb, var(--color-blue-500) 7%, var(--color-gray-800));
+}
+
+.assessmentPanel {
+  border-color: color-mix(in srgb, var(--color-blue-500) 34%, transparent);
+}
+
+.taskPrompt {
+  color: var(--color-gray-300) !important;
+  font-size: 12px !important;
+  line-height: 1.75 !important;
+  white-space: pre-line;
+}
+
+.resourceFrame {
+  width: 100%;
+  min-height: 66vh;
+  max-height: 760px;
+  margin-top: 13px;
+  border: 1px solid color-mix(in srgb, var(--color-gray-500) 28%, transparent);
+  background: var(--color-gray-900);
+}
+
+.resourceNotice {
+  margin-top: 12px !important;
+  font-size: 10px !important;
+}
+
+.entryForm {
+  margin-top: 14px;
+  display: grid;
+  gap: 9px;
+}
+
+.entryLabel {
+  color: var(--color-gray-300);
+  font-size: 10px;
+}
+
+.entryTextArea {
+  width: 100%;
+  min-height: 110px;
+  padding: 11px;
+  border: 1px solid color-mix(in srgb, var(--color-gray-500) 30%, transparent);
+  background: var(--color-gray-900);
+  color: var(--color-gray-300);
+  font: 400 11px/1.65 var(--font-geist-sans), sans-serif;
+  resize: vertical;
+}
+
+.entryTextArea:focus-visible {
+  outline: 2px solid var(--color-blue-500);
+  outline-offset: 2px;
+}
+
+.entryTextArea:disabled {
+  opacity: .75;
+}
+
+.entryActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.entryActions > span {
+  color: var(--color-gray-500);
+  font: 400 8px var(--font-geist-mono), monospace;
+}
+
+.entryActions button:disabled,
+.deleteNoteButton:disabled,
+.secondaryButton:disabled,
+.cancelDeleteButton:disabled {
+  cursor: not-allowed;
+  opacity: .6;
+}
+
+.entryStatus {
+  min-height: 16px;
+  margin-top: 3px !important;
+  color: var(--color-gray-400) !important;
+  font-size: 10px !important;
+}
+
+.entryStatus[data-state="success"] {
+  color: var(--color-blue-500) !important;
+}
+
+.entryStatus[data-state="error"] {
+  color: var(--color-yellow-400) !important;
+}
+
+.responseHistory {
+  margin-top: 17px;
+  padding-top: 14px;
+  border-top: 1px solid color-mix(in srgb, var(--color-gray-500) 22%, transparent);
+}
+
+.responseHistory h3 {
+  margin: 0 0 10px;
+  font: 500 13px var(--font-geist-sans), sans-serif;
+}
+
+.responseHistory ol {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  list-style: none;
+}
+
+.responseItem {
+  padding: 11px;
+  border: 1px solid color-mix(in srgb, var(--color-gray-500) 20%, transparent);
+  overflow-wrap: anywhere;
+}
+
+.responseItem > div {
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  gap: 9px;
+  color: var(--color-gray-500);
+  font: 400 8px var(--font-geist-mono), monospace;
+}
+
+.responseItem strong {
+  color: var(--color-gray-300);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.responseItem p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.deleteNoteButton,
+.cancelDeleteButton {
+  min-height: 32px;
+  padding: 0 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid color-mix(in srgb, var(--color-gray-500) 32%, transparent);
+  background: transparent;
+  color: var(--color-gray-400);
+  cursor: pointer;
+  font: 400 8px var(--font-geist-mono), monospace;
+  text-transform: uppercase;
+}
+
+.deleteConfirmation {
+  margin-top: 12px;
+  padding: 12px;
+  border-left: 2px solid var(--color-blue-500);
+  background: color-mix(in srgb, var(--color-blue-500) 7%, var(--color-gray-900));
+}
+
+.deleteConfirmation p {
+  margin: 0 0 9px;
+}
+
+.deleteConfirmation form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.resourceLink {
+  margin-top: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--color-blue-500);
+  font-size: 11px;
+}
+
+.progressLabel {
+  margin: 12px 0 !important;
+  color: var(--color-gray-300) !important;
+}
+
+.progressActions {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.primaryButton,
+.secondaryButton {
+  min-height: 34px;
+  padding: 0 11px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font: 500 9px var(--font-geist-mono), monospace;
+  text-transform: uppercase;
+}
+
+.primaryButton {
+  background: var(--color-blue-500);
+  color: var(--color-gray-300);
+}
+
+.secondaryButton {
+  border-color: color-mix(in srgb, var(--color-gray-500) 35%, transparent);
+  background: transparent;
+  color: var(--color-gray-300);
+}
+
+.primaryButton:focus-visible,
+.secondaryButton:focus-visible,
+.backLink:focus-visible,
+.resourceLink:focus-visible,
+.lessonNav a:focus-visible {
+  outline: 2px solid var(--color-blue-500);
+  outline-offset: 3px;
+}
+
+.doneStatus {
+  margin-top: 15px !important;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--color-blue-500) !important;
+}
+
+.lessonNav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lessonNav a {
+  max-width: 48%;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 5px;
+  color: var(--color-gray-300);
+  font-size: 11px;
+}
+
+.lessonNav a:last-child {
+  margin-left: auto;
+  text-align: right;
+}
+
+.lessonNav span {
+  color: var(--color-blue-500);
+  font: 400 8px var(--font-geist-mono), monospace;
+  text-transform: uppercase;
+}
+
+@media (max-width: 850px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .panel {
+    padding: 16px;
+  }
+
+  .materialPanel {
+    padding: 18px;
+  }
+
+  .materialExercise {
+    padding: 14px;
+  }
+
+  .lessonNav {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .lessonNav a {
+    max-width: 100%;
+  }
+
+  .lessonNav a:last-child {
+    margin-left: 0;
+    text-align: left;
+  }
+}
+
+.sessionPage {
+  gap: 11px;
+}
+
+.sessionHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(210px, 260px);
+  align-items: center;
+  gap: 22px;
+}
+
+.sessionHeading h1 {
+  margin: 7px 0 5px;
+  font: 500 clamp(22px, 2.6vw, 34px)/1.12 var(--font-geist-sans), sans-serif;
+  letter-spacing: -.045em;
+}
+
+.sessionHeading p {
+  max-width: 78ch;
+  margin: 0;
+  color: var(--color-gray-400);
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.sessionProgress {
+  display: grid;
+  gap: 6px;
+}
+
+.sessionProgress > div:first-child {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sessionProgress > div:first-child span,
+.sessionProgress p {
+  color: var(--color-gray-500);
+  font: 400 8px var(--font-geist-mono), monospace;
+  text-transform: uppercase;
+}
+
+.sessionProgress strong {
+  color: var(--color-gray-200);
+  font: 500 16px var(--font-geist-mono), monospace;
+}
+
+.sessionProgress strong small {
+  color: var(--color-gray-500);
+  font-size: 10px;
+}
+
+.sessionProgressTrack {
+  height: 3px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--color-gray-500) 25%, transparent);
+}
+
+.sessionProgressTrack span {
+  height: 100%;
+  display: block;
+  background: var(--color-blue-500);
+}
+
+.sessionProgress p {
+  margin: 0;
+  text-transform: none;
+}
+
+.sessionProgress .progressActions {
+  margin-top: 2px;
+}
+
+.sessionProgress .doneStatus {
+  margin: 2px 0 0 !important;
+  font-size: 9px !important;
+}
+
+.splitWorkspace {
+  width: 100%;
+  height: clamp(410px, calc(100dvh - 360px), 940px);
+  min-height: 410px;
+  display: grid;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--color-gray-500) 25%, transparent);
+  background: var(--color-gray-900);
+}
+
+.lessonPane,
+.sourcePane {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.lessonPane {
+  background: var(--color-gray-800);
+}
+
+.workspaceTabs {
+  min-height: 42px;
+  padding: 0 12px;
+  display: flex;
+  align-items: stretch;
+  gap: 3px;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-gray-500) 25%, transparent);
+  overflow-x: auto;
+}
+
+.workspaceTabs button {
+  min-width: max-content;
+  padding: 0 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--color-gray-400);
+  cursor: pointer;
+  font: 400 9px var(--font-geist-mono), monospace;
+}
+
+.workspaceTabs button[data-active="true"] {
+  border-bottom-color: var(--color-blue-500);
+  color: var(--color-blue-500);
+}
+
+.workspaceTabs button:focus-visible,
+.sourceRowActions button:focus-visible,
+.toolbarIconButton:focus-visible,
+.toolbarButton:focus-visible,
+.sourceCheckRow input:focus-visible {
+  outline: 2px solid var(--color-blue-500);
+  outline-offset: 2px;
+}
+
+.lessonPaneScroll {
+  min-height: 0;
+  padding: 14px;
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  overflow: auto;
+  scrollbar-color: var(--color-gray-500) transparent;
+}
+
+.lessonPaneScroll > .panel,
+.lessonPaneScroll > section {
+  margin: 0;
+}
+
+.sourceGuide {
+  padding: 16px;
+  border: 1px solid color-mix(in srgb, var(--color-blue-500) 34%, transparent);
+  background: color-mix(in srgb, var(--color-blue-500) 5%, var(--color-gray-800));
+}
+
+.sourceGuide h2 {
+  margin: 7px 0 8px;
+  color: var(--color-gray-200);
+  font: 500 17px/1.3 var(--font-geist-sans), sans-serif;
+  letter-spacing: -.025em;
+}
+
+.sourceGuide > p {
+  margin: 0;
+  color: var(--color-gray-300);
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.sourceGuide > .sourceSelfReport {
+  margin-top: 7px;
+  color: var(--color-gray-500);
+  font-size: 9px;
+}
+
+.sourceCoverageCount {
+  margin-top: 13px;
+  color: var(--color-blue-500);
+  font: 400 8px var(--font-geist-mono), monospace;
+  text-transform: uppercase;
+}
+
+.sourceChecklist {
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  list-style: none;
+}
+
+.sourceChecklist > li {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid color-mix(in srgb, var(--color-gray-500) 24%, transparent);
+  background: color-mix(in srgb, var(--color-gray-900) 65%, transparent);
+}
+
+.sourceChecklist > li[data-selected="true"] {
+  border-color: color-mix(in srgb, var(--color-blue-500) 55%, transparent);
+}
+
+.sourceCheckRow {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  align-items: start;
+  gap: 9px;
+  cursor: pointer;
+}
+
+.sourceCheckRow input {
+  width: 14px;
+  height: 14px;
+  margin: 2px 0 0;
+  accent-color: var(--color-blue-500);
+}
+
+.sourceCheckRow span {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.sourceCheckRow strong {
+  color: var(--color-gray-200);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.sourceCheckRow small {
+  color: var(--color-gray-500);
+  font-size: 9px;
+  line-height: 1.55;
+}
+
+.sourceRowActions {
+  margin: 8px 0 0 25px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.sourceRowActions button,
+.sourceRowActions a {
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  background: transparent;
+  color: var(--color-blue-500);
+  cursor: pointer;
+  font: 400 8px var(--font-geist-mono), monospace;
+  text-decoration: none;
+}
+
+.sourceSaveMessage {
+  margin: 6px 0 0 25px;
+  display: block;
+  color: var(--color-gray-500);
+  font-size: 8px;
+}
+
+.workspaceResizeHandle {
+  position: relative;
+  z-index: 1;
+  width: 6px;
+  background: color-mix(in srgb, var(--color-gray-500) 28%, transparent);
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.workspaceResizeHandle::after {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 2px;
+  width: 2px;
+  background: var(--color-blue-500);
+  content: "";
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.workspaceResizeHandle:hover::after,
+.workspaceResizeHandle:focus-visible::after {
+  opacity: .75;
+}
+
+.workspaceResizeHandle:focus-visible {
+  outline: 2px solid var(--color-blue-500);
+  outline-offset: -2px;
+}
+
+.sourcePane {
+  background: var(--color-gray-900);
+}
+
+.resourceToolbar {
+  min-height: 43px;
+  padding: 5px 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-gray-500) 24%, transparent);
+}
+
+.resourceAddress {
+  min-width: 0;
+  height: 28px;
+  padding: 0 9px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 1;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--color-gray-500) 25%, transparent);
+  border-radius: 16px;
+  color: var(--color-gray-400);
+  font: 400 8px var(--font-geist-mono), monospace;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.resourceAddress span {
+  color: var(--color-blue-500);
+}
+
+.toolbarIconButton,
+.toolbarButton {
+  min-height: 29px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid color-mix(in srgb, var(--color-gray-500) 28%, transparent);
+  border-radius: 16px;
+  background: transparent;
+  color: var(--color-gray-300);
+  cursor: pointer;
+  font: 400 8px var(--font-geist-mono), monospace;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.toolbarIconButton:disabled,
+.toolbarButton:disabled {
+  cursor: not-allowed;
+  opacity: .5;
+}
+
+.sourcePaneTitle {
+  min-height: 48px;
+  padding: 8px 13px;
+  display: grid;
+  align-content: center;
+  gap: 3px;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-gray-500) 18%, transparent);
+}
+
+.sourcePane > .popupMessage {
+  margin: 0;
+  padding: 6px 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-blue-500) 28%, transparent);
+  color: var(--color-blue-500);
+  font-size: 8px;
+}
+
+.sourcePaneTitle strong {
+  overflow: hidden;
+  color: var(--color-gray-200);
+  font-size: 10px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sourcePaneTitle span {
+  overflow: hidden;
+  color: var(--color-gray-500);
+  font-size: 8px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.resourceViewport {
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  background: var(--color-gray-900);
+}
+
+.resourceViewport .resourceFrame {
+  width: 100%;
+  min-height: 0;
+  max-height: none;
+  margin: 0;
+  flex: 1;
+  border: 0;
+  background: var(--color-gray-900);
+}
+
+.embedFallback {
+  max-width: 500px;
+  margin: auto;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.embedFallbackIcon {
+  width: 34px;
+  height: 34px;
+  margin-bottom: 12px;
+  display: grid;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--color-blue-500) 40%, transparent);
+  border-radius: 50%;
+  color: var(--color-blue-500);
+  font-size: 17px;
+}
+
+.embedFallback h2 {
+  margin: 0;
+  color: var(--color-gray-200);
+  font: 500 17px/1.35 var(--font-geist-sans), sans-serif;
+  letter-spacing: -.02em;
+}
+
+.embedFallback p {
+  margin: 9px 0 0;
+  color: var(--color-gray-400);
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.embedFallbackActions {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.embedFallbackActions .primaryButton,
+.embedFallbackActions .secondaryButton {
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.embedFallback > small {
+  max-width: 44ch;
+  margin-top: 12px;
+  color: var(--color-gray-500);
+  font-size: 8px;
+  line-height: 1.6;
+}
+
+.embedFallback .popupMessage {
+  color: var(--color-blue-500);
+}
+
+@media (max-width: 900px) {
+  .sessionHeader {
+    grid-template-columns: minmax(0, 1fr) minmax(180px, 220px);
+  }
+
+  .splitWorkspace {
+    height: clamp(410px, calc(100dvh - 340px), 880px);
+    min-height: 410px;
+  }
+
+  .resourceToolbar {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 700px) {
+  .sessionHeader {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .splitWorkspace {
+    height: auto;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) !important;
+    overflow: visible;
+  }
+
+  .lessonPane {
+    min-height: 500px;
+    max-height: 80vh;
+  }
+
+  .workspaceResizeHandle {
+    display: none;
+  }
+
+  .sourcePane {
+    min-height: 65vh;
+    border-top: 1px solid color-mix(in srgb, var(--color-gray-500) 28%, transparent);
+  }
+
+  .sourcePaneTitle {
+    display: none;
+  }
+
+  .toolbarButton {
+    padding: 0 6px;
+  }
+}
+
+@media (max-width: 420px) {
+  .resourceToolbar {
+    gap: 4px;
+  }
+
+  .resourceAddress {
+    flex-basis: 100%;
+    order: 1;
+  }
+
+  .toolbarIconButton,
+  .toolbarButton {
+    order: 2;
+  }
+}
+
+:global(body.learn-side-by-side-focus) {
+  overflow: hidden;
+}
+
+:global(body.learn-side-by-side-focus main) {
+  height: 100dvh;
+  min-height: 0 !important;
+  overflow: hidden;
+}
+
+:global(body.learn-side-by-side-focus main > header) {
+  display: none !important;
+}
+
+:global(body.learn-side-by-side-focus main > .container) {
+  width: 100%;
+  max-width: none !important;
+  height: 100dvh;
+  min-height: 0;
+  margin: 0;
+  padding: 0 !important;
+}
+
+:global(body.learn-side-by-side-focus .learn-shell) {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+:global(body.learn-side-by-side-focus .learn-page-heading),
+:global(body.learn-side-by-side-focus .learn-nav) {
+  display: none !important;
+}
+
+.sessionPage[data-focus-mode='true'] {
+  width: 100%;
+  height: 100dvh;
+  min-height: 0;
+  margin: 0;
+  padding: 10px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  gap: 8px;
+}
+
+.sessionPage[data-focus-mode='true'] .backLink,
+.sessionPage[data-focus-mode='true'] .lessonNav {
+  display: none;
+}
+
+.sessionPage[data-focus-mode='true'] .sessionHeader {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+.sessionPage[data-focus-mode='true'] .sessionHeading h1 {
+  margin: 3px 0 2px;
+  font-size: clamp(18px, 2vw, 25px);
+}
+
+.sessionPage[data-focus-mode='true'] .sessionHeading p {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+
+.sessionPage[data-focus-mode='true'] .sessionProgress {
+  display: none;
+}
+
+.sessionPage[data-focus-mode='true'] .splitWorkspace {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+.sessionPage[data-focus-mode='true'] .lessonPane {
+  min-height: 0;
+  max-height: none;
+}
+
+.sessionPage[data-focus-mode='true'] .lessonPaneScroll {
+  flex: 1 1 auto;
+}
+
+.sessionPage[data-focus-mode='true'] .sourcePane,
+.sessionPage[data-focus-mode='true'] .workspaceResizeHandle {
+  display: none !important;
+}
+
+.focusBar {
+  min-height: 42px;
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-gray-500) 25%, transparent);
+  background: var(--color-gray-900);
+}
+
+.focusBar p {
+  margin: 0;
+  color: var(--color-gray-400);
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.focusBar kbd {
+  padding: 1px 4px;
+  border: 1px solid color-mix(in srgb, var(--color-gray-500) 35%, transparent);
+  color: var(--color-gray-200);
+  font: 500 9px var(--font-geist-mono), monospace;
+}
+
+.focusPopupMessage {
+  color: var(--color-blue-500);
+  font-size: 9px;
+}
+
+.focusExitButton {
+  min-height: 28px;
+  padding: 0 8px;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid color-mix(in srgb, var(--color-gray-500) 28%, transparent);
+  background: transparent;
+  color: var(--color-blue-500);
+  cursor: pointer;
+  font-size: 9px;
+}
+
+.focusExitButton:focus-visible {
+  outline: 2px solid var(--color-blue-500);
+  outline-offset: 2px;
+}
+
+@media (max-width: 560px) {
+  .sessionPage[data-focus-mode='true'] {
+    padding: 6px;
+    gap: 6px;
+  }
+
+  .focusBar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .focusBar p {
+    font-size: 8px;
+  }
+
+  .sessionPage[data-focus-mode='true'] .workspaceTabs {
+    padding: 0 5px;
+  }
+
+  .sessionPage[data-focus-mode='true'] .workspaceTabs button {
+    padding: 0 8px;
+  }
+}
